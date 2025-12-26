@@ -1,0 +1,27 @@
+<template>
+    <div>
+        <Head>
+            <Title>Nuxt Dojo | {{ product.title }}</Title>
+        </Head>
+        <Meta name="description" :content="product.description"></Meta>
+        <ProductDetails :product="product" />
+    </div>
+</template>
+
+<script setup>
+definePageMeta({
+    layout: 'products'
+})
+const { id } = useRoute().params
+const uri = 'https://fakestoreapi.com/products/' + id
+
+const { data: product } = await useFetch(uri, { key: id })
+
+if (!product.value) {
+    throw createError({
+        statusCode: 404, statusMessage: "Product not Found.", fatal: true
+    })
+}
+</script>
+
+<style scoped></style>
